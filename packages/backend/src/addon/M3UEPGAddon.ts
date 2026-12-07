@@ -685,15 +685,6 @@ export class M3UEPGAddon {
 
         const streams = [stream(item.url, 'Live')];
 
-        // Browsers play HLS but not MPEG-TS: with XTREAM_BOTH_FORMATS the other format follows as a second stream
-        const formatRe = /^(https?:\/\/[^/]+\/(?:live\/)?[^/]+\/[^/]+\/\d+)\.(ts|m3u8)$/;
-        const format = env.XTREAM_BOTH_FORMATS ? formatRe.exec(item.url) : null;
-        if (format) {
-            const isTs = format[2] === 'ts';
-            streams[0] = stream(item.url, isTs ? 'MPEG-TS' : 'HLS');
-            streams.push(stream(`${format[1]}.${isTs ? 'm3u8' : 'ts'}`, isTs ? 'HLS (browser)' : 'MPEG-TS'));
-        }
-
         const xtreamRe = /^https?:\/\/[^/]+\/[^/]+\/[^/]+\/(\d+)$/;
         if (xtreamRe.test(item.url)) {
             streams.unshift(stream(item.url + '.m3u8', 'HLS'));
