@@ -60,6 +60,8 @@ const env = {
     EPG_UPDATE_INTERVAL_MS: parseInt(process.env.EPG_UPDATE_INTERVAL_MS || '') || 28800000,
     EPG_MAX_BYTES: parseInt(process.env.EPG_MAX_BYTES || '104857600', 10),
     EPG_NATIVE_ENABLED: (process.env.EPG_NATIVE_ENABLED || 'false').toLowerCase() === 'true',
+    /** Also offer each Xtream live channel in the other format (MPEG-TS and HLS), so browsers can play it. */
+    XTREAM_BOTH_FORMATS: (process.env.XTREAM_BOTH_FORMATS || 'false').toLowerCase() === 'true',
     EPG_NATIVE_DAYS: Math.min(Math.max(parseInt(process.env.EPG_NATIVE_DAYS || '2', 10) || 2, 1), 7),
     CATALOG_PAGE_SIZE: parseInt(process.env.CATALOG_PAGE_SIZE || '100', 10),
     FETCH_TIMEOUT_MS: parseInt(process.env.FETCH_TIMEOUT_MS || '30000', 10),
